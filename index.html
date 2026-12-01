@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Tech | PC & Mobile Tips and Tricks</title>
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #111827;
+      --cyan: #00e5ff;
+      --blue: #2979ff;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Tech Grid Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 5.5rem 8% 4.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--cyan);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-yt {
+      background: #ff0033;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(255, 0, 51, 0.35);
+    }
+
+    .btn-ig {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--cyan);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: var(--cyan);
+      margin-bottom: 0.6rem;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card a {
+      color: var(--text-main);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .card a:hover {
+      color: var(--cyan);
+    }
+
+    /* About / Setup Box */
+    .about-box {
+      background: linear-gradient(145deg, #111827, #0d1320);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .gear-list {
+      list-style: none;
+    }
+
+    .gear-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .gear-list li strong {
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 8%;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">POCKET TECH</div>
+    <nav>
+      <a href="#topics">Topics</a>
+      <a href="#videos">Latest Videos</a>
+      <a href="#creator">Creator</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge">বাংলায় সহজ টেক টিপস ও ট্রিকস • @Pocket_tech</div>
+      <h1>Smart PC & Mobile <span>Tips & Tricks</span></h1>
+      <p>
+        Practical Windows tweaks, hidden Android settings, performance optimizations, and step-by-step tech solutions explained clearly in Bengali.
+      </p>
+      <div class="cta-group">
+        <a href="https://www.youtube.com/@Pocket_tech" target="_blank" class="btn btn-yt">Subscribe on YouTube</a>
+        <a href="https://www.instagram.com/pocket_tech" target="_blank" class="btn btn-ig">Follow on Instagram</a>
+      </div>
+    </div>
+
+    <section id="topics">
+      <h2 class="section-title">What You'll Learn</h2>
+      <p class="section-sub">Actionable tutorials designed to make your devices faster and smarter</p>
+      <div class="grid">
+        <div class="card">
+          <h3>PC Optimization & Tweaks</h3>
+          <p>Speed up Windows, clean background bloatware, fix network lag, and unlock hidden system utilities without heavy third-party software.</p>
+          <a href="https://www.youtube.com/@Pocket_tech" target="_blank">Watch PC Tutorials →</a>
+        </div>
+        <div class="card">
+          <h3>Mobile Tips & Hidden Features</h3>
+          <p>Battery-saving tricks, privacy settings, storage cleanup, and useful Android features every smartphone user should know.</p>
+          <a href="https://www.youtube.com/@Pocket_tech" target="_blank">Watch Mobile Tricks →</a>
+        </div>
+        <div class="card">
+          <h3>Troubleshooting & Fixes</h3>
+          <p>Quick, straight-to-the-point solutions for everyday software errors, Wi-Fi issues, and essential utility tools.</p>
+          <a href="https://www.youtube.com/@Pocket_tech" target="_blank">Explore Fixes →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos">
+      <h2 class="section-title">Featured Tutorials</h2>
+      <p class="section-sub">Replace the links below with your latest YouTube uploads anytime</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Windows Speed Boost Guide</h3>
+          <p>Essential settings to disable unnecessary startup apps and keep your PC running smooth.</p>
+          <a href="https://www.youtube.com/@Pocket_tech" target="_blank">Watch on YouTube ↗</a>
+        </div>
+        <div class="card">
+          <h3>Must-Have Android Settings</h3>
+          <p>Protect your data and improve daily phone responsiveness in under 5 minutes.</p>
+          <a href="https://www.youtube.com/@Pocket_tech" target="_blank">Watch on YouTube ↗</a>
+        </div>
+        <div class="card">
+          <h3>Useful Free Tech Tools</h3>
+          <p>Lightweight utilities and shortcuts that save time on both desktop and mobile.</p>
+          <a href="https://www.youtube.com/@Pocket_tech" target="_blank">Watch on YouTube ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="creator">
+      <div class="about-box">
+        <div>
+          <h2 style="margin-bottom: 0.8rem;">About the Creator</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">
+            Hi, I'm <strong>Soham Dutta</strong>—a Hardware & Network Engineer from Kolkata. I started <strong>Pocket Tech</strong> to share reliable, easy-to-follow PC and mobile tips in Bengali without unnecessary fluff.
+          </p>
+          <p style="color: var(--text-muted);">
+            Have a tech problem or video topic request? Drop a DM on Instagram or comment on any YouTube video!
+          </p>
+        </div>
+        <div>
+          <h3 style="color: var(--cyan); margin-bottom: 0.8rem;">Studio & Workstation Specs</h3>
+          <ul class="gear-list">
+            <li><strong>CPU:</strong> AMD Ryzen 5 5600X</li>
+            <li><strong>Motherboard:</strong> MSI MPG X570 Gaming Pro Carbon WiFi</li>
+            <li><strong>Memory:</strong> 16GB DDR4 RAM</li>
+            <li><strong>Peripherals:</strong> 60% Mechanical Keyboard & Razer DeathAdder</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Pocket Tech (@Pocket_tech) • Built & Hosted on GitHub Pages</p>
+  </footer>
+
+</body>
+</html>
